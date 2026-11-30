@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 
   <PropertyGroup>
@@ -10,19 +10,20 @@
   </PropertyGroup>
 
   <Target Name="ReportPortal_GenerateNUnitAddinsFile" AfterTargets="PrepareForBuild">
-    <PropertyGroup>
-      <_ReportPortal_AddinsFileName>ReportPortal.addins</_ReportPortal_AddinsFileName>
-    </PropertyGroup>
+  	<PropertyGroup>
+  		<_ReportPortal_AddinsFileName>ReportPortal.addins</_ReportPortal_AddinsFileName>
+  	</PropertyGroup>
 
     <WriteLinesToFile File="$(IntermediateOutputPath)$(_ReportPortal_AddinsFileName)" Lines="ReportPortal.NUnitExtension.dll" Overwrite="true" />
     <WriteLinesToFile File="$(IntermediateOutputPath)$(_ReportPortal_AddinsFileName)" Lines="$(AssemblyName).dll" />
 
     <ItemGroup>
-      <None Include="$(IntermediateOutputPath)$(_ReportPortal_AddinsFileName)">
-        <Link>$(_ReportPortal_AddinsFileName)</Link>
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-        <Visible>False</Visible>
-      </None>
+    	<None Include="$(IntermediateOutputPath)$(_ReportPortal_AddinsFileName)">
+    		<Link>$(_ReportPortal_AddinsFileName)</Link>
+      		<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      		<Visible>False</Visible>
+    	</None>
+    	
     </ItemGroup>
   </Target>
 
